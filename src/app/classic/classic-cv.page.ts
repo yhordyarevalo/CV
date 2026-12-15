@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Project, ProjectType } from '../data/content';
 import { I18nService } from '../i18n/i18n.service';
 
 @Component({
@@ -10,12 +11,25 @@ import { I18nService } from '../i18n/i18n.service';
 export class ClassicCvPage {
   private readonly i18n = inject(I18nService);
 
-  readonly ui = this.i18n.ui;
+  readonly year = new Date().getFullYear();
   readonly intro = computed(() => this.i18n.rooms()[0]);
   readonly sections = computed(() => this.i18n.rooms().slice(1));
-  readonly contacts = computed(() => this.i18n.rooms()[5].items ?? []);
+  readonly contacts = computed(() => this.i18n.rooms().find((r) => r.id === 'contacto')?.items ?? []);
 
-  print(): void {
-    window.print();
+  /** Proyectos de un tipo (full stack, front-end...). */
+  byType(projects: Project[], type: ProjectType): Project[] {
+    return projects.filter((p) => p.type === type);
+  }
+
+  /** "Front-End: JavaScript, Angular" → "Front-End" */
+  term(chip: string): string {
+    const i = chip.indexOf(':');
+    return i > 0 ? chip.slice(0, i).trim() : chip;
+  }
+
+  /** "Front-End: JavaScript, Angular" → "JavaScript, Angular" */
+  detail(chip: string): string {
+    const i = chip.indexOf(':');
+    return i > 0 ? chip.slice(i + 1).trim() : '';
   }
 }

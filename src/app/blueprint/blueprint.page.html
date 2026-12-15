@@ -1,0 +1,212 @@
+<div #host class="host" aria-hidden="true"></div>
+
+@if (!webglOk()) {
+  <div class="fallback">
+    <p>{{ ui().webglFail }}</p>
+    <a routerLink="/cv">{{ ui().classic }}</a>
+  </div>
+} @else {
+  @if (!ready()) {
+    <div class="spinner" role="status">
+      <span class="ring"></span>
+      <span>{{ text().loading }}…</span>
+    </div>
+  }
+
+  <header class="head" [class.dim]="sheetId() !== null">
+    <h1 class="name">{{ text().name }}</h1>
+    <p class="role">&gt; {{ text().role }}<span class="caret">_</span></p>
+    <p class="hint"><span class="dot"></span>{{ coarse() ? text().hintTouch : text().hint }}</p>
+  </header>
+
+  <nav class="zones" [class.dim]="sheetId() !== null" [attr.aria-label]="ui().roomsNav">
+    @for (z of zones; track z.id; let i = $index) {
+      <button
+        type="button"
+        [class.on]="hovered() === z.id"
+        (click)="open(z.id)"
+        (mouseenter)="hover(z.id)"
+        (mouseleave)="hover(null)"
+        (focus)="hover(z.id)"
+        (blur)="hover(null)"
+      >
+        <span class="num">0{{ i + 1 }}</span>
+        <span class="label">{{ text().zones[z.id].label }}</span>
+      </button>
+    }
+  </nav>
+
+  @if (room(); as r) {
+    <div class="overlay" (click)="close()">
+      <article
+        class="sheet"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="r.title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="sheet-bar">
+          <span class="sheet-tag">{{ text().sheetOf }} 0{{ sheetIndex() }}/0{{ zones.length }} · {{ text().zones[sheetId()!].label }}</span>
+          <button #closeButton type="button" class="sheet-close" (click)="close()">
+            {{ text().close }} <kbd>Esc</kbd>
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <p class="kicker">{{ r.kicker }}</p>
+          <h2 class="title">{{ r.title }}</h2>
+
+          @for (p of r.paragraphs ?? []; track $index) {
+            <p class="para">{{ p }}</p>
+          }
+
+          @if (r.chips; as chips) {
+            <ul class="chips">
+              @for (chip of chips; track $index) {
+                <li>{{ chip }}</li>
+              }
+            </ul>
+          }
+
+          @if (r.items; as items) {
+            <ul class="items">
+              @for (item of items; track $index) {
+                <li class="item">
+                  <div class="item-head">
+                    @if (item.href) {
+                      <a [href]="item.href" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                    } @else {
+                      <strong>{{ item.title }}</strong>
+                    }
+                    @if (item.tag) {
+                      <span class="tag">{{ item.tag }}</span>
+                    }
+                  </div>
+                  @if (item.meta) {
+                    <p class="meta">{{ item.meta }}</p>
+                  }
+                  @if (item.bullets) {
+                    <ul class="bullets">
+                      @for (b of item.bullets; track $index) {
+                        <li>{{ b }}</li>
+                      }
+                    </ul>
+                  }
+                </li>
+              }
+            </ul>
+          }
+
+@if (r.projects; as projects) {
+            @for (t of r.projectTypes ?? []; track t.id) {
+              @let list = byType(projects, t.id);
+              @if (list.length) {
+                <div class="p-type">
+                  <h3>{{ t.title }} <span class="p-type-count">{{ list.length }}</span></h3>
+                  <p>{{ t.desc }}</p>
+                </div>
+                <div class="projects">
+                  @for (p of list; track p.title) {
+                    <details class="project">
+                      <summary class="p-sum">
+                        <span class="p-name">{{ p.title }}</span>
+                        <ul class="p-hl">
+                          @for (h of p.highlights; track h) {
+                            <li>{{ h }}</li>
+                          }
+                        </ul>
+                        <span class="p-year">{{ p.year }}</span>
+                        <span class="acc-icon" aria-hidden="true"></span>
+                      </summary>
+
+                      <div class="p-body">
+                        <p class="p-summary">{{ p.summary }}</p>
+
+                        <p class="cert-label">{{ r.stackLabel }}</p>
+                        <dl class="p-stack">
+                          @for (g of p.stack; track g.area) {
+                            <div>
+                              <dt>{{ g.area }}</dt>
+                              <dd>
+                                <ul class="p-tags">
+                                  @for (tech of g.items; track tech) {
+                                    <li>{{ tech }}</li>
+                                  }
+                                </ul>
+                              </dd>
+                            </div>
+                          }
+                        </dl>
+
+                        <p class="cert-label">{{ r.featuresLabel }}</p>
+                        <ul class="bullets p-features">
+                          @for (f of p.features; track $index) {
+                            <li>{{ f }}</li>
+                          }
+                        </ul>
+
+                        <div class="p-links">
+                          @for (l of p.links; track l.href) {
+                            <a class="p-link" [href]="l.href" target="_blank" rel="noopener noreferrer">{{ l.label }} <span aria-hidden="true">↗</span></a>
+                          }
+                        </div>
+                      </div>
+                    </details>
+                  }
+                </div>
+              }
+            }
+          }
+
+          @if (r.featured; as featured) {
+            <p class="cert-label">{{ r.featuredLabel }}</p>
+            <ul class="featured">
+              @for (f of featured; track $index) {
+                <li class="degree">
+                  <span class="seal" aria-hidden="true">{{ f.badge }}</span>
+                  <div class="degree-body">
+                    <strong>{{ f.title }}</strong>
+                    <span class="meta">{{ f.issuer }} · {{ f.date }}</span>
+                    <span class="progress" aria-hidden="true"><span></span></span>
+                  </div>
+                  @if (f.note) {
+                    <span class="tag live">{{ f.note }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+
+          @if (r.groups; as groups) {
+            <p class="cert-label">{{ r.groupsLabel }}</p>
+            <div class="cert-groups">
+              @for (g of groups; track g.id) {
+                <details class="acc" [attr.data-area]="g.id">
+                  <summary class="acc-head">
+                    <span class="acc-title">{{ g.title }}</span>
+                    <span class="acc-stack">{{ g.stack }}</span>
+                    <span class="acc-count">{{ g.certs.length }}</span>
+                    <span class="acc-icon" aria-hidden="true"></span>
+                  </summary>
+                  <ul class="cg-list">
+                    @for (c of g.certs; track $index) {
+                      <li>
+                        <strong>{{ c.title }}</strong>
+                        <span class="meta">
+                          {{ c.issuer }} · {{ c.date }}@if (c.note) { · {{ c.note }} }
+                        </span>
+                        @if (c.href) {
+                          <a [href]="c.href" target="_blank" rel="noopener noreferrer">{{ r.verify }} →</a>
+                        }
+                      </li>
+                    }
+                  </ul>
+                </details>
+              }
+            </div>
+          }
+        </div>
+      </article>
+    </div>
+  }
+}

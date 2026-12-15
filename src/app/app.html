@@ -6,12 +6,16 @@
     <a routerLink="/cv" routerLinkActive="active">{{ ui().classic }}</a>
   </nav>
 
-  <div class="lang" role="group" [attr.aria-label]="ui().langLabel">
-    <button type="button" [class.on]="i18n.lang() === 'es'" [attr.aria-pressed]="i18n.lang() === 'es'" (click)="i18n.set('es')">ES</button>
-    <button type="button" [class.on]="i18n.lang() === 'en'" [attr.aria-pressed]="i18n.lang() === 'en'" (click)="i18n.set('en')">EN</button>
+  <div class="tools">
+    <div class="lang" role="group" [attr.aria-label]="ui().langLabel">
+      <button type="button" [class.on]="i18n.lang() === 'es'" [attr.aria-pressed]="i18n.lang() === 'es'" (click)="i18n.set('es')">ES</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" [class.on]="i18n.lang() === 'en'" [attr.aria-pressed]="i18n.lang() === 'en'" (click)="i18n.set('en')">EN</button>
+    </div>
+    <button type="button" class="pdf" (click)="print()">{{ ui().print }}</button>
   </div>
 </header>
 
-<main class="main">
+<main>
   <router-outlet />
 </main>

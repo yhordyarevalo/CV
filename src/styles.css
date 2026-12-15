@@ -1,34 +1,60 @@
 :root {
-  --bg: #0e1118;
-  --fg: #e7eaf1;
-  --coral: #f0997b;
-  --teal: #5dcaa5;
-  --amber: #ef9f27;
-  --blue: #85b7eb;
-  color-scheme: dark;
+  /* Papel y tinta: un solo color de acento. */
+  --paper: #f3efe6;
+  --card: #faf7f0;
+  --ink: #1b1a17;
+  --muted: #6b655b;
+  --rule: #d8d1c2;
+  --accent: #b23a1e;
+  --accent-soft: #f0ddd2;
+
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  color-scheme: light;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
 html,
 body {
   margin: 0;
-  height: 100%;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   * {
     transition: none !important;
     animation: none !important;
@@ -38,8 +64,7 @@ button:focus-visible {
 @media print {
   html,
   body {
-    height: auto;
     background: #fff;
-    color: #111;
+    font-size: 12.5px;
   }
 }

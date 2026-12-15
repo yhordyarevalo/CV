@@ -1,63 +1,194 @@
 <article class="cv">
-  <header class="head">
+  <header class="hero">
+    <p class="role"><span class="dot" aria-hidden="true"></span>{{ intro().kicker }}</p>
     <h1>{{ intro().title }}</h1>
-    <p class="role">{{ intro().kicker }}</p>
-    <ul class="contacts">
+    @for (p of intro().paragraphs ?? []; track $index) {
+      <p class="lede">{{ p }}</p>
+    }
+    <ul class="quick">
       @for (c of contacts(); track $index) {
         <li>
-          <a [href]="c.href" target="_blank" rel="noopener noreferrer">{{ c.meta }}</a>
+          <a [href]="c.href" [attr.target]="c.href?.startsWith('http') ? '_blank' : null" rel="noopener noreferrer">{{ c.meta }}</a>
         </li>
       }
     </ul>
-    <button type="button" class="print" (click)="print()">{{ ui().print }}</button>
   </header>
 
-  @for (s of sections(); track s.id) {
-    @if (s.id !== 'contacto') {
-      <section class="block">
+  @for (s of sections(); track s.id; let i = $index) {
+    <section class="sec" [id]="s.id" [class.sec-contact]="s.id === 'contacto'">
+      <div class="sec-label">
+        <span class="num">{{ (i + 1).toString().padStart(2, '0') }}</span>
         <h2>{{ s.title }}</h2>
+        <p class="kicker">{{ s.kicker }}</p>
+      </div>
 
+      <div class="sec-body">
         @for (p of s.paragraphs ?? []; track $index) {
-          <p>{{ p }}</p>
+          <p class="para">{{ p }}</p>
         }
 
         @if (s.chips; as chips) {
-          <ul class="chips">
+          <dl class="skills">
             @for (chip of chips; track $index) {
-              <li>{{ chip }}</li>
+              <div>
+                <dt>{{ term(chip) }}</dt>
+                <dd>{{ detail(chip) }}</dd>
+              </div>
             }
-          </ul>
+          </dl>
         }
 
         @if (s.items; as items) {
-          <ul class="items">
-            @for (item of items; track $index) {
-              <li>
-                <div class="item-head">
-                  @if (item.href) {
-                    <a [href]="item.href" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
-                  } @else {
-                    <strong>{{ item.title }}</strong>
-                  }
-                  @if (item.tag) {
-                    <span class="tag">{{ item.tag }}</span>
-                  }
-                </div>
-                @if (item.meta) {
-                  <p class="meta">{{ item.meta }}</p>
-                }
-                @if (item.bullets) {
-                  <ul class="bullets">
-                    @for (b of item.bullets; track $index) {
-                      <li>{{ b }}</li>
+          @if (s.id === 'contacto') {
+            <ul class="contact-list">
+              @for (item of items; track $index) {
+                <li>
+                  <span class="c-label">{{ item.title }}</span>
+                  <a [href]="item.href" [attr.target]="item.href?.startsWith('http') ? '_blank' : null" rel="noopener noreferrer">{{ item.meta }}</a>
+                </li>
+              }
+            </ul>
+          } @else {
+            <ol class="items">
+              @for (item of items; track $index) {
+                <li class="item">
+                  <div class="item-head">
+                    @if (item.href) {
+                      <a class="item-title" [href]="item.href" target="_blank" rel="noopener noreferrer">{{ item.title }} <span aria-hidden="true">↗</span></a>
+                    } @else {
+                      <h3 class="item-title">{{ item.title }}</h3>
                     }
-                  </ul>
+                    @if (item.tag) {
+                      <span class="tag">{{ item.tag }}</span>
+                    }
+                  </div>
+                  @if (item.meta) {
+                    <p class="meta">{{ item.meta }}</p>
+                  }
+                  @if (item.bullets) {
+                    <ul class="bullets">
+                      @for (b of item.bullets; track $index) {
+                        <li>{{ b }}</li>
+                      }
+                    </ul>
+                  }
+                </li>
+              }
+            </ol>
+          }
+        }
+
+@if (s.projects; as projects) {
+          @for (t of s.projectTypes ?? []; track t.id) {
+            @let list = byType(projects, t.id);
+            @if (list.length) {
+              <div class="p-type">
+                <h3>{{ t.title }} <span class="p-type-count">{{ list.length }}</span></h3>
+                <p>{{ t.desc }}</p>
+              </div>
+              <div class="projects">
+                @for (p of list; track p.title) {
+                  <details class="project">
+                    <summary class="p-sum">
+                      <span class="p-name">{{ p.title }}</span>
+                      <ul class="p-hl">
+                        @for (h of p.highlights; track h) {
+                          <li>{{ h }}</li>
+                        }
+                      </ul>
+                      <span class="p-year">{{ p.year }}</span>
+                      <span class="acc-icon" aria-hidden="true"></span>
+                    </summary>
+
+                    <div class="p-body">
+                      <p class="p-summary">{{ p.summary }}</p>
+
+                      <p class="sub-label">{{ s.stackLabel }}</p>
+                      <dl class="p-stack">
+                        @for (g of p.stack; track g.area) {
+                          <div>
+                            <dt>{{ g.area }}</dt>
+                            <dd>
+                              <ul class="p-tags">
+                                @for (tech of g.items; track tech) {
+                                  <li>{{ tech }}</li>
+                                }
+                              </ul>
+                            </dd>
+                          </div>
+                        }
+                      </dl>
+
+                      <p class="sub-label">{{ s.featuresLabel }}</p>
+                      <ul class="bullets p-features">
+                        @for (f of p.features; track $index) {
+                          <li>{{ f }}</li>
+                        }
+                      </ul>
+
+                      <div class="p-links">
+                        @for (l of p.links; track l.href) {
+                          <a class="p-link" [href]="l.href" target="_blank" rel="noopener noreferrer">{{ l.label }} <span aria-hidden="true">↗</span></a>
+                        }
+                      </div>
+                    </div>
+                  </details>
+                }
+              </div>
+            }
+          }
+        }
+
+        @if (s.featured; as featured) {
+          <p class="sub-label">{{ s.featuredLabel }}</p>
+          <ul class="degrees">
+            @for (f of featured; track $index) {
+              <li class="degree">
+                <span class="seal" aria-hidden="true">{{ f.badge }}</span>
+                <div>
+                  <h3>{{ f.title }}</h3>
+                  <p class="meta">{{ f.issuer }} · {{ f.date }}</p>
+                </div>
+                @if (f.note) {
+                  <span class="tag">{{ f.note }}</span>
                 }
               </li>
             }
           </ul>
         }
-      </section>
-    }
+
+        @if (s.groups; as groups) {
+          <p class="sub-label">{{ s.groupsLabel }}</p>
+          <div class="groups">
+            @for (g of groups; track g.id) {
+              <details class="acc">
+                <summary class="acc-head">
+                  <span class="acc-title">{{ g.title }}</span>
+                  <span class="acc-stack">{{ g.stack }}</span>
+                  <span class="acc-count">{{ g.certs.length }}</span>
+                  <span class="acc-icon" aria-hidden="true"></span>
+                </summary>
+                <ul class="certs">
+                  @for (c of g.certs; track $index) {
+                    <li>
+                      <strong>{{ c.title }}</strong>
+                      <span class="meta">{{ c.issuer }} · {{ c.date }}@if (c.note) { · {{ c.note }} }</span>
+                      @if (c.href) {
+                        <a class="see" [href]="c.href" target="_blank" rel="noopener noreferrer">{{ s.verify }} →</a>
+                      }
+                    </li>
+                  }
+                </ul>
+              </details>
+            }
+          </div>
+        }
+      </div>
+    </section>
   }
+
+  <footer class="foot">
+    <span>© {{ year }} {{ intro().title }}</span>
+    <a href="#top">↑</a>
+  </footer>
 </article>

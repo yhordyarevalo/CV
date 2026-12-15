@@ -8,6 +8,61 @@ export interface Item {
   href?: string;
 }
 
+/** Un certificado (o un título en curso). */
+export interface Cert {
+  title: string;
+  issuer: string;
+  date: string;
+  /** Enlace de verificación pública (Credly, etc.). */
+  href?: string;
+  /** Detalle corto: duración, nivel… */
+  note?: string;
+  /** Sigla para el sello de los títulos destacados. */
+  badge?: string;
+}
+
+/** Grupo de certificados de un mismo ámbito. */
+export interface CertGroup {
+  id: 'back' | 'front' | 'tools' | 'ai';
+  title: string;
+  /** Tecnologías del grupo, como etiquetas. */
+  stack: string;
+  certs: Cert[];
+}
+
+/** Tecnologías de un proyecto, agrupadas por capa. */
+export interface StackGroup {
+  area: string;
+  items: string[];
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+/** Un proyecto del portfolio: primero las tecnologías, después lo desarrollado. */
+export type ProjectType = 'fullstack' | 'front' | 'back' | 'devops' | 'ai';
+
+/** Cabecera de cada grupo de proyectos, para orientar a quien visita. */
+export interface ProjectTypeInfo {
+  id: ProjectType;
+  title: string;
+  desc: string;
+}
+
+export interface Project {
+  type: ProjectType;
+  /** Tecnologías principales, visibles con el acordeón cerrado. */
+  highlights: string[];
+  title: string;
+  year: string;
+  summary: string;
+  stack: StackGroup[];
+  features: string[];
+  links: ProjectLink[];
+}
+
 export interface Room {
   id: string;
   nav: string;
@@ -16,6 +71,17 @@ export interface Room {
   paragraphs?: string[];
   chips?: string[];
   items?: Item[];
+  /** Títulos destacados en curso (solo en Certificaciones). */
+  featured?: Cert[];
+  featuredLabel?: string;
+  groupsLabel?: string;
+  groups?: CertGroup[];
+  verify?: string;
+  /** Portfolio. */
+  projects?: Project[];
+  projectTypes?: ProjectTypeInfo[];
+  stackLabel?: string;
+  featuresLabel?: string;
 }
 
 export interface Ui {
@@ -37,60 +103,66 @@ export interface Content {
   rooms: Room[];
 }
 
-const PORTFOLIO = 'https://yhordyarevalo.myportfolio.com';
-
 const es: Content = {
   ui: {
-    world: 'Mundo 3D',
-    classic: 'CV clásico',
-    hint: 'Desplázate, desliza o usa ↑ ↓ y W A S D para recorrer el pasillo',
-    print: 'Imprimir o guardar en PDF',
+    world: 'Plano 3D',
+    classic: 'CV',
+    hint: 'Desplázate, desliza o usa ↑ ↓ para recorrer el plano',
+    print: 'Descargar PDF',
     open: 'Abrir',
-    webglFail: 'Tu navegador no puede mostrar el mundo 3D. Puedes ver mi CV clásico.',
+    webglFail: 'Tu navegador no puede mostrar el plano 3D. Puedes ver mi CV clásico.',
     designSide: 'diseño',
     codeSide: 'código',
-    roomsNav: 'Salas del currículum',
+    roomsNav: 'Secciones del currículum',
     langLabel: 'Idioma',
-    brand: 'Yhordy Arevalo',
+    brand: 'Yhordy Alejandro Arevalo',
   },
   rooms: [
     {
       id: 'entrada',
       nav: 'Entrada',
-      kicker: 'Especialista e-learning · Desarrollador full stack en formación',
-      title: 'Yhordy Arevalo',
-      paragraphs: [
-        'Del diseño al código: un pasillo donde mi trabajo creativo se convierte en software.',
-        'A la izquierda, el boceto. A la derecha, el código. Avanza para conocer mi recorrido.',
-      ],
+      kicker: 'Desarrollador Full Stack · DevOps en Azure · Diseño multimedia',
+      title: 'Yhordy Alejandro Arevalo',
+      paragraphs: ['Del diseño al código: construyo software con la mirada de alguien que viene del diseño.'],
     },
     {
       id: 'sobre-mi',
       nav: 'Sobre mí',
-      kicker: 'Diseñador multimedia · e-learning',
+      kicker: 'Desarrollador Full Stack · DevOps · Diseño multimedia',
       title: 'Sobre mí',
       paragraphs: [
-        'Soy un diseñador multimedia apasionado y creador de contenido e-learning, con una sólida experiencia en gráficos en movimiento y animaciones 2D. Combino la creatividad visual con la pedagogía efectiva para ofrecer experiencias de aprendizaje únicas y memorables.',
-        'Domino la suite de Adobe y tengo un alto nivel en Articulate Storyline. Ahora me formo como programador full stack (DAM y DAW) y practico Angular para llevar esas experiencias al desarrollo web.',
+        'Soy desarrollador full stack en formación (DAM y DAW) y trabajo en DevOps e infraestructura cloud en Azure: pipelines de CI/CD, infraestructura como código y contenedores.',
+        'Vengo del diseño multimedia y el e-learning, con experiencia en motion graphics y animación de personajes 2D y 3D. Esa base visual me ayuda a construir interfaces cuidadas y fáciles de usar.',
       ],
       chips: [
-        'Adobe Suite',
-        'Articulate Storyline y Rise',
-        'Gráficos en movimiento y animación 2D',
-        'Diseño de contenido e-learning interactivo',
-        'Pensamiento creativo y resolución de problemas',
-        'Angular (en formación)',
+        'Front-End: JavaScript, Angular, HTML, CSS',
+        'Back-End: Python, C#',
+        'DevOps y Cloud: Azure, Azure DevOps, Bicep, Docker, GitHub',
+        'IA: MCP, herramientas de IA',
+        'Diseño: Suite Adobe, motion graphics 2D y 3D',
+        'E-learning: Articulate Storyline y Rise',
       ],
     },
     {
       id: 'experiencia',
       nav: 'Experiencia',
-      kicker: '2018 – 2025',
+      kicker: '2018 - Actualidad',
       title: 'Experiencia',
       items: [
         {
+          title: 'Infrastructure Assistant · AI Projects',
+          meta: 'GMSTEK · DevOps e Infraestructura Cloud en Azure · Actualidad',
+          tag: 'Actual',
+          bullets: [
+            'Configuro y valido pipelines de CI/CD en Azure DevOps.',
+            'Preparo cambios de infraestructura como código con Bicep y automatizo la construcción de imágenes con Docker.',
+            'Doy seguimiento a los despliegues en desarrollo y QA y diagnostico problemas de acceso.',
+            'Documento los avances en GitHub y trabajo con repositorios y herramientas de IA como MCP.',
+          ],
+        },
+        {
           title: 'Especialista en E-learning',
-          meta: 'byLittle LLC · USA · 2024 – 2025',
+          meta: 'byLittle LLC · USA · 2024 - 2025',
           bullets: [
             'Diseño, desarrollo e implementación de soluciones digitales de aprendizaje: módulos de capacitación, producción multimedia, animaciones y presentaciones.',
             'Gestión de contenido en plataformas LMS, integración de herramientas interactivas y evaluación del impacto del aprendizaje.',
@@ -100,13 +172,14 @@ const es: Content = {
           title: 'Diseñador de contenidos E-learning',
           meta: 'Universidad Javeriana Cali · Colombia · 2024',
           bullets: [
-            'Desarrollo de módulos de capacitación, producciones multimedia, animaciones, presentaciones y recursos gráficos.',
+            'Desarrollo de módulos de capacitación, aplicativos web, producciones multimedia, animaciones, presentaciones y recursos gráficos.',
           ],
         },
         {
-          title: 'Diseñador de contenido E-learning',
-          meta: 'Eficacia S.A. · Colombia · 2020 – 2023',
+          title: 'Diseñador de contenido E-learning y web',
+          meta: 'Eficacia S.A. · Colombia · 2020 - 2023',
           bullets: [
+            'Crecion de Páginas web HTML',
             'Creación de cursos e-learning interactivos y visualmente atractivos con Articulate Storyline.',
             'Integración de componentes multimedia: vídeos, infografías y animaciones.',
             'Colaboración con expertos en contenido para transformar temas complejos en materiales didácticos atractivos.',
@@ -115,7 +188,7 @@ const es: Content = {
         },
         {
           title: 'Diseñador de contenidos E-learning / Multimedia',
-          meta: 'EH! Ideas · Argentina · 2018 – 2020',
+          meta: 'EH! Ideas · Argentina · 2018 - 2020',
           bullets: [
             'Desarrollo de contenido e-learning interactivo con Articulate Storyline y la suite de Adobe.',
           ],
@@ -123,33 +196,71 @@ const es: Content = {
       ],
     },
     {
-      id: 'formacion',
-      nav: 'Formación',
-      kicker: 'Del diseño al código',
-      title: 'Formación',
-      items: [
+      id: 'certificaciones',
+      nav: 'Estudios',
+      kicker: 'Aprendizaje continuo',
+      title: 'Estudios',
+      groupsLabel: 'Certificaciones obtenidas',
+      featuredLabel: 'Títulos oficiales · en curso',
+      featured: [
         {
-          title: 'Desarrollo de Aplicaciones Multiplataforma (DAM)',
-          meta: 'En curso · finalizo en 2027',
-          tag: 'En curso',
+          title: 'Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)',
+          badge: 'DAM',
+          issuer: 'Formación Profesional de Grado Superior',
+          date: 'Finalizo en 2027',
+          note: 'En curso',
         },
         {
-          title: 'Desarrollo de Aplicaciones Web (DAW)',
-          meta: 'En curso · finalizo en 2027',
-          tag: 'En curso',
+          title: 'Técnico Superior en Desarrollo de Aplicaciones Web (DAW)',
+          badge: 'DAW',
+          issuer: 'Formación Profesional de Grado Superior',
+          date: 'Finalizo en 2027',
+          note: 'En curso',
+        },
+      ],
+      verify: 'Ver certificado',
+      groups: [
+        {
+          id: 'back',
+          title: 'Programación y Back-end',
+          stack: 'Python',
+          certs: [
+            { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
+            { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · MinTIC', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco-mintic.pdf' },
+            { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf', note: '3 h' },
+          ],
         },
         {
-          title: 'Angular',
-          meta: 'En formación',
-          tag: 'En curso',
+          id: 'front',
+          title: 'Desarrollo web y Front-end',
+          stack: 'HTML · CSS · JavaScript',
+          certs: [
+            {
+              title: 'Web Development Fundamentals',
+              issuer: 'IBM SkillsBuild',
+              date: 'Nov 2026',
+              href: '/certificados/web-development-fundamentals-ibm.pdf',
+            },
+          ],
         },
         {
-          title: 'Ingeniería Multimedia',
-          meta: 'UNAD Colombia · 2020',
+          id: 'tools',
+          title: 'Herramientas y DevOps',
+          stack: 'Git · control de versiones',
+          certs: [{ title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' }],
         },
         {
-          title: 'Instructional Design Crash Course',
-          meta: 'byLittle LLC · 2025',
+          id: 'ai',
+          title: 'Inteligencia artificial',
+          stack: 'Fundamentos de IA',
+          certs: [
+            {
+              title: 'AI Fundamentals: Foundations for Understanding AI',
+              issuer: 'IBM SkillsBuild',
+              date: 'Nov 2026',
+              href: '/certificados/ai-fundamentals-ibm.pdf',
+            },
+          ],
         },
       ],
     },
@@ -158,32 +269,44 @@ const es: Content = {
       nav: 'Proyectos',
       kicker: 'Portfolio',
       title: 'Proyectos',
-      paragraphs: ['Una selección de mi trabajo. El portfolio completo está en Myportfolio.'],
-      items: [
+      items: [],
+      stackLabel: 'Tecnologías',
+      featuresLabel: 'Qué desarrollé',
+      projectTypes: [
+        { id: 'fullstack', title: 'Full stack', desc: 'Front-end y back-end en el mismo proyecto.' },
+        { id: 'front', title: 'Front-end', desc: 'Interfaces, interacción y gráficos que corren en el navegador.' },
+        { id: 'back', title: 'Back-end', desc: 'APIs, bases de datos y lógica de servidor.' },
+        { id: 'devops', title: 'DevOps y Cloud', desc: 'Infraestructura, CI/CD y despliegues.' },
+        { id: 'ai', title: 'Inteligencia artificial', desc: 'Proyectos con modelos y agentes de IA.' },
+      ],
+      projects: [
         {
-          title: 'Curso e-learning interactivo',
-          meta: 'Articulate · ejemplo publicado',
-          href: 'https://360.eu.articulate.com/review/content/efaac6fb-e3c0-4a0f-9fd2-f5b7a97415d9/review',
-        },
-        {
-          title: 'Animación y motion graphics',
-          meta: 'Logos, personajes 2D y 3D, entornos',
-          href: `${PORTFOLIO}/animation`,
-        },
-        {
-          title: 'Vídeos corporativos',
-          meta: 'Vídeo',
-          href: `${PORTFOLIO}/video`,
-        },
-        {
-          title: 'Ilustración',
-          meta: 'Ilustración digital',
-          href: `${PORTFOLIO}/illustration`,
-        },
-        {
-          title: 'Portfolio completo',
-          meta: 'yhordyarevalo.myportfolio.com',
-          href: `${PORTFOLIO}/`,
+          type: 'front',
+          highlights: ['Angular', 'Three.js', 'TypeScript', 'WebGL'],
+          title: 'CV interactivo 3D',
+          year: '2026',
+          summary:
+            'Este mismo sitio: un currículum bilingüe con una portada 3D interactiva y una versión editorial lista para imprimir.',
+          stack: [
+            { area: 'Front-end', items: ['Angular 22', 'TypeScript', 'Signals', 'HTML5', 'CSS3'] },
+            { area: 'Gráficos 3D', items: ['Three.js', 'WebGL', 'Shaders GLSL', 'Canvas 2D'] },
+            { area: 'Build', items: ['Angular CLI', 'Vite', 'esbuild', 'npm'] },
+            { area: 'DevOps', items: ['Git', 'GitHub', 'Hostinger'] },
+            { area: 'IA', items: ['Claude Code', 'MCP (Hostinger, GitHub)'] },
+          ],
+          features: [
+            'Plano 3D interactivo: los bloques se elevan al pasar el ratón, la cámara se acerca y se abre la hoja de cada sección.',
+            'Texturas dibujadas por código en Canvas 2D y shaders GLSL propios, sin imágenes salvo el retrato.',
+            'Arquitectura con componentes standalone, rutas con carga diferida y estado con signals.',
+            'Bilingüe ES/EN con un servicio propio, sin librerías, que recuerda el idioma elegido.',
+            'CV editorial con hoja de estilos de impresión para descargarlo en PDF.',
+            'Accesible: navegación con teclado, respeto a "reducir movimiento" y alternativa si el navegador no soporta WebGL.',
+            'Publicado en Hostinger y gestionado con IA mediante servidores MCP.',
+          ],
+          links: [
+            { label: 'Ver sitio', href: 'https://yhordyarevalo.com' },
+            { label: 'Ver código', href: 'https://github.com/yhordyarevalo/CV' },
+          ],
         },
       ],
     },
@@ -194,20 +317,26 @@ const es: Content = {
       title: 'Contacto',
       paragraphs: ['¿Tienes un proyecto de e-learning, de diseño o de desarrollo web? Escríbeme.'],
       items: [
+        
+        {
+          title: 'Email',
+          meta: 'info@yhordyarevalo.com',
+          href: 'mailto:info@yhordyarevalo.com',
+        },
         {
           title: 'Email',
           meta: 'proyectosyhordy@gmail.com',
           href: 'mailto:proyectosyhordy@gmail.com',
         },
         {
+          title: 'Teléfono',
+          meta: '+34 614 189 442',
+          href: 'tel:+34614189442',
+        },
+        {
           title: 'LinkedIn',
           meta: 'in/yhordy-arevalo',
           href: 'https://www.linkedin.com/in/yhordy-arevalo',
-        },
-        {
-          title: 'Portfolio',
-          meta: 'yhordyarevalo.myportfolio.com',
-          href: `${PORTFOLIO}/`,
         },
       ],
     },
@@ -216,15 +345,15 @@ const es: Content = {
 
 const en: Content = {
   ui: {
-    world: '3D world',
-    classic: 'Classic CV',
-    hint: 'Scroll, swipe or use ↑ ↓ and W A S D to walk the corridor',
-    print: 'Print or save as PDF',
+    world: '3D blueprint',
+    classic: 'CV',
+    hint: 'Scroll, swipe or use ↑ ↓ to walk the blueprint',
+    print: 'Download PDF',
     open: 'Open',
-    webglFail: "Your browser can't display the 3D world. You can view my classic CV instead.",
+    webglFail: "Your browser can't display the 3D blueprint. You can view my classic CV instead.",
     designSide: 'design',
     codeSide: 'code',
-    roomsNav: 'Résumé rooms',
+    roomsNav: 'Résumé sections',
     langLabel: 'Language',
     brand: 'Yhordy Arevalo',
   },
@@ -232,40 +361,48 @@ const en: Content = {
     {
       id: 'entrada',
       nav: 'Entrance',
-      kicker: 'E-learning specialist · Full stack developer in training',
+      kicker: 'Full Stack Developer · DevOps on Azure · Multimedia design',
       title: 'Yhordy Arevalo',
-      paragraphs: [
-        'From design to code: a corridor where my creative work turns into software.',
-        'Sketches on the left, code on the right. Move forward to explore my path.',
-      ],
+      paragraphs: ['From design to code: I build software with the eye of someone who comes from design.'],
     },
     {
       id: 'sobre-mi',
       nav: 'About me',
-      kicker: 'Multimedia designer · e-learning',
+      kicker: 'Full Stack Developer · DevOps · Multimedia design',
       title: 'About me',
       paragraphs: [
-        "I'm a passionate multimedia designer and e-learning content creator with solid experience in motion graphics and 2D animation. I combine visual creativity with effective pedagogy to deliver unique, memorable learning experiences.",
-        "I'm fluent in the Adobe suite and highly skilled in Articulate Storyline. I'm now training as a full stack developer (DAM and DAW) and practicing Angular to bring those experiences to web development.",
+        "I'm a full stack developer in training (DAM and DAW) and I work in DevOps and cloud infrastructure on Azure: CI/CD pipelines, infrastructure as code and containers.",
+        'I come from multimedia design and e-learning, with experience in motion graphics and 2D and 3D character animation. That visual background helps me build polished, easy-to-use interfaces.',
       ],
       chips: [
-        'Adobe Suite',
-        'Articulate Storyline and Rise',
-        'Motion graphics and 2D animation',
-        'Interactive e-learning content design',
-        'Creative thinking and problem solving',
-        'Angular (learning)',
+        'Front-End: JavaScript, Angular, HTML, CSS',
+        'Back-End: Python, C#',
+        'DevOps and Cloud: Azure, Azure DevOps, Bicep, Docker, GitHub',
+        'AI: MCP, AI tools',
+        'Design: Adobe Suite, 2D and 3D motion graphics',
+        'E-learning: Articulate Storyline and Rise',
       ],
     },
     {
       id: 'experiencia',
       nav: 'Experience',
-      kicker: '2018 – 2025',
+      kicker: '2018 - Present',
       title: 'Experience',
       items: [
         {
+          title: 'Infrastructure Assistant · AI Projects',
+          meta: 'GMSTEK · DevOps and Cloud Infrastructure on Azure · Present',
+          tag: 'Current',
+          bullets: [
+            'I configure and validate CI/CD pipelines in Azure DevOps.',
+            'I prepare infrastructure-as-code changes with Bicep and automate image builds with Docker.',
+            'I monitor deployments to development and QA and troubleshoot access issues.',
+            'I document progress on GitHub and work with repositories and AI tooling such as MCP.',
+          ],
+        },
+        {
           title: 'E-learning Specialist',
-          meta: 'byLittle LLC · USA · 2024 – 2025',
+          meta: 'byLittle LLC · USA · 2024 - 2025',
           bullets: [
             'Designed, developed and delivered digital learning solutions: training modules, multimedia production, animations and presentations.',
             'Managed content on LMS platforms, integrated interactive tools and measured learning impact.',
@@ -275,22 +412,22 @@ const en: Content = {
           title: 'E-learning Content Designer',
           meta: 'Universidad Javeriana Cali · Colombia · 2024',
           bullets: [
-            'Developed training modules, multimedia productions, animations, presentations and graphic resources.',
+            'Developed training modules, web development, multimedia productions, animations, presentations and graphic resources.',
           ],
         },
         {
           title: 'E-learning Content Designer',
-          meta: 'Eficacia S.A. · Colombia · 2020 – 2023',
+          meta: 'Eficacia S.A. · Colombia · 2020 - 2023',
           bullets: [
             'Built interactive, visually engaging e-learning courses with Articulate Storyline.',
-            'Integrated multimedia components: videos, infographics and animations.',
+            'Integrated multimedia components: videos, infographics and animations and HTML development',
             'Worked with subject-matter experts to turn complex topics into engaging learning materials.',
             'Ensured accessibility and regulatory compliance.',
           ],
         },
         {
           title: 'E-learning / Multimedia Content Designer',
-          meta: 'EH! Ideas · Argentina · 2018 – 2020',
+          meta: 'EH! Ideas · Argentina · 2018 - 2020',
           bullets: [
             'Developed interactive e-learning content with Articulate Storyline and the Adobe suite.',
           ],
@@ -298,33 +435,71 @@ const en: Content = {
       ],
     },
     {
-      id: 'formacion',
-      nav: 'Education',
-      kicker: 'From design to code',
-      title: 'Education',
-      items: [
+      id: 'certificaciones',
+      nav: 'Studies',
+      kicker: 'Continuous learning',
+      title: 'Studies',
+      groupsLabel: 'Certifications earned',
+      featuredLabel: 'Official degrees · in progress',
+      featured: [
         {
-          title: 'Cross-platform Application Development (DAM)',
-          meta: 'In progress · graduating in 2027',
-          tag: 'In progress',
+          title: 'Higher Technician in Cross-platform Application Development (DAM)',
+          badge: 'DAM',
+          issuer: 'Higher Vocational Training (Spain)',
+          date: 'Graduating in 2027',
+          note: 'In progress',
         },
         {
-          title: 'Web Application Development (DAW)',
-          meta: 'In progress · graduating in 2027',
-          tag: 'In progress',
+          title: 'Higher Technician in Web Application Development (DAW)',
+          badge: 'DAW',
+          issuer: 'Higher Vocational Training (Spain)',
+          date: 'Graduating in 2027',
+          note: 'In progress',
+        },
+      ],
+      verify: 'View certificate',
+      groups: [
+        {
+          id: 'back',
+          title: 'Programming and Back-end',
+          stack: 'Python',
+          certs: [
+            { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
+            { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · MinTIC', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco-mintic.pdf' },
+            { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf', note: '3 h' },
+          ],
         },
         {
-          title: 'Angular',
-          meta: 'Currently learning',
-          tag: 'In progress',
+          id: 'front',
+          title: 'Web development and Front-end',
+          stack: 'HTML · CSS · JavaScript',
+          certs: [
+            {
+              title: 'Web Development Fundamentals',
+              issuer: 'IBM SkillsBuild',
+              date: 'Nov 2026',
+              href: '/certificados/web-development-fundamentals-ibm.pdf',
+            },
+          ],
         },
         {
-          title: 'Multimedia Engineering',
-          meta: 'UNAD Colombia · 2020',
+          id: 'tools',
+          title: 'Tools and DevOps',
+          stack: 'Git · version control',
+          certs: [{ title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' }],
         },
         {
-          title: 'Instructional Design Crash Course',
-          meta: 'byLittle LLC · 2025',
+          id: 'ai',
+          title: 'Artificial intelligence',
+          stack: 'AI fundamentals',
+          certs: [
+            {
+              title: 'AI Fundamentals: Foundations for Understanding AI',
+              issuer: 'IBM SkillsBuild',
+              date: 'Nov 2026',
+              href: '/certificados/ai-fundamentals-ibm.pdf',
+            },
+          ],
         },
       ],
     },
@@ -333,32 +508,44 @@ const en: Content = {
       nav: 'Projects',
       kicker: 'Portfolio',
       title: 'Projects',
-      paragraphs: ['A selection of my work. The full portfolio lives on Myportfolio.'],
-      items: [
+      items: [],
+      stackLabel: 'Technologies',
+      featuresLabel: 'What I built',
+      projectTypes: [
+        { id: 'fullstack', title: 'Full stack', desc: 'Front-end and back-end in the same project.' },
+        { id: 'front', title: 'Front-end', desc: 'Interfaces, interaction and graphics that run in the browser.' },
+        { id: 'back', title: 'Back-end', desc: 'APIs, databases and server logic.' },
+        { id: 'devops', title: 'DevOps and Cloud', desc: 'Infrastructure, CI/CD and deployments.' },
+        { id: 'ai', title: 'Artificial intelligence', desc: 'Projects built with AI models and agents.' },
+      ],
+      projects: [
         {
-          title: 'Interactive e-learning course',
-          meta: 'Articulate · published example',
-          href: 'https://360.eu.articulate.com/review/content/efaac6fb-e3c0-4a0f-9fd2-f5b7a97415d9/review',
-        },
-        {
-          title: 'Animation and motion graphics',
-          meta: 'Logos, 2D and 3D characters, environments',
-          href: `${PORTFOLIO}/animation`,
-        },
-        {
-          title: 'Corporate videos',
-          meta: 'Video',
-          href: `${PORTFOLIO}/video`,
-        },
-        {
-          title: 'Illustration',
-          meta: 'Digital illustration',
-          href: `${PORTFOLIO}/illustration`,
-        },
-        {
-          title: 'Full portfolio',
-          meta: 'yhordyarevalo.myportfolio.com',
-          href: `${PORTFOLIO}/`,
+          type: 'front',
+          highlights: ['Angular', 'Three.js', 'TypeScript', 'WebGL'],
+          title: 'Interactive 3D CV',
+          year: '2026',
+          summary:
+            'This very site: a bilingual résumé with an interactive 3D cover and an editorial version ready to print.',
+          stack: [
+            { area: 'Front-end', items: ['Angular 22', 'TypeScript', 'Signals', 'HTML5', 'CSS3'] },
+            { area: '3D graphics', items: ['Three.js', 'WebGL', 'GLSL shaders', 'Canvas 2D'] },
+            { area: 'Build', items: ['Angular CLI', 'Vite', 'esbuild', 'npm'] },
+            { area: 'DevOps', items: ['Git', 'GitHub', 'Hostinger'] },
+            { area: 'AI', items: ['Claude Code', 'MCP (Hostinger, GitHub)'] },
+          ],
+          features: [
+            'Interactive 3D blueprint: blocks rise on hover, the camera zooms in and each section opens as a sheet.',
+            'Textures drawn in code with Canvas 2D and custom GLSL shaders, no images except the portrait.',
+            'Standalone components, lazy-loaded routes and state managed with signals.',
+            'Bilingual ES/EN with a custom, library-free service that remembers the chosen language.',
+            'Editorial CV with a print stylesheet to download it as PDF.',
+            'Accessible: keyboard navigation, respects "reduce motion" and falls back when WebGL is unavailable.',
+            'Deployed on Hostinger and managed with AI through MCP servers.',
+          ],
+          links: [
+            { label: 'View site', href: 'https://yhordyarevalo.com' },
+            { label: 'View code', href: 'https://github.com/yhordyarevalo/CV' },
+          ],
         },
       ],
     },
@@ -371,18 +558,23 @@ const en: Content = {
       items: [
         {
           title: 'Email',
+          meta: 'info@yhordyarevalo.com',
+          href: 'mailto:info@yhordyarevalo.com',
+        },
+        {
+          title: 'Email',
           meta: 'proyectosyhordy@gmail.com',
           href: 'mailto:proyectosyhordy@gmail.com',
+        },
+        {
+          title: 'Phone',
+          meta: '+34 614 189 442',
+          href: 'tel:+34614189442',
         },
         {
           title: 'LinkedIn',
           meta: 'in/yhordy-arevalo',
           href: 'https://www.linkedin.com/in/yhordy-arevalo',
-        },
-        {
-          title: 'Portfolio',
-          meta: 'yhordyarevalo.myportfolio.com',
-          href: `${PORTFOLIO}/`,
         },
       ],
     },
@@ -392,115 +584,5 @@ const en: Content = {
 export const CONTENT: Record<Lang, Content> = { es, en };
 
 /* ------------------------------------------------------------------ */
-/* Textos de la escena 3D (tooltips, mensajes y pantallas)             */
+/* Textos de la escena 3D (plano, hologramas y sorpresas)              */
 /* ------------------------------------------------------------------ */
-
-export interface SceneText {
-  /** Etiqueta flotante al pasar el ratón por cada zona. */
-  tips: Record<string, string>;
-  /** Mensajes graciosos al tocar objetos (se reparten por turnos). */
-  eggs: Record<string, string[]>;
-  lampOn: string;
-  lampOff: string;
-  screens: {
-    experience: string;
-    education: string;
-    projects: string;
-    contact: string;
-    open: string;
-    hello: string;
-    reply: string;
-    posterTop: string;
-    posterBottom: string;
-  };
-  hint: string;
-  closePanel: string;
-  openPanel: string;
-}
-
-export const SCENE_TEXT: Record<Lang, SceneText> = {
-  es: {
-    tips: {
-      eyes: 'Sobre mí',
-      head: 'El pelo',
-      monitor: 'Experiencia',
-      laptop: 'Formación',
-      tablet: 'Proyectos',
-      phone: 'Contacto',
-      lamp: 'La luz',
-      plant: 'La planta',
-      mug: 'El café',
-      poster: 'El póster',
-    },
-    eggs: {
-      eyes: [
-        '¡Hola! Sí, te estoy viendo.',
-        'Parpadeo mucho cuando programo.',
-        'Estos ojos llevan horas frente a pantallas.',
-        'Pista: prueba también con la lámpara.',
-      ],
-      head: ['¡Cuidado con el flequillo!', 'Hoy el pelo va por libre.', 'Ya me peiné, de verdad.'],
-      plant: ['Está viva. De momento.', 'Riego pendiente, como los tests.', 'Fotosíntesis y deploy.'],
-      mug: ['Café número tres. Ya compila.', 'Nivel de cafeína: óptimo.', 'Todavía está caliente.'],
-      poster: ['Del diseño al código: de eso va todo esto.', 'Boceto a la izquierda, código a la derecha.'],
-    },
-    lampOn: 'Luz encendida.',
-    lampOff: 'Luz apagada. Modo cine.',
-    screens: {
-      experience: 'experiencia',
-      education: 'formacion',
-      projects: 'proyectos',
-      contact: 'Contacto',
-      open: 'ver experiencia',
-      hello: 'Hola',
-      reply: 'Hablemos',
-      posterTop: 'Del diseño',
-      posterBottom: 'al código',
-    },
-    hint: 'Desplázate para recorrer la escena. Toca los ojos, las pantallas y los objetos.',
-    closePanel: 'Ocultar panel',
-    openPanel: 'Mostrar panel',
-  },
-  en: {
-    tips: {
-      eyes: 'About me',
-      head: 'The hair',
-      monitor: 'Experience',
-      laptop: 'Education',
-      tablet: 'Projects',
-      phone: 'Contact',
-      lamp: 'The light',
-      plant: 'The plant',
-      mug: 'The coffee',
-      poster: 'The poster',
-    },
-    eggs: {
-      eyes: [
-        "Hi! Yes, I can see you.",
-        'I blink a lot when I code.',
-        'These eyes have spent hours in front of screens.',
-        'Hint: try the lamp too.',
-      ],
-      head: ['Careful with the fringe!', 'Hair has a mind of its own today.', 'I did comb it, really.'],
-      plant: ["It's alive. For now.", 'Watering is pending, like my tests.', 'Photosynthesis and deploys.'],
-      mug: ['Coffee number three. It compiles now.', 'Caffeine level: optimal.', "It's still hot."],
-      poster: ["From design to code: that's what this is about.", 'Sketches on the left, code on the right.'],
-    },
-    lampOn: 'Light on.',
-    lampOff: 'Light off. Movie mode.',
-    screens: {
-      experience: 'experience',
-      education: 'education',
-      projects: 'projects',
-      contact: 'Contact',
-      open: 'view experience',
-      hello: 'Hi',
-      reply: "Let's talk",
-      posterTop: 'From design',
-      posterBottom: 'to code',
-    },
-    hint: 'Scroll to explore the scene. Touch the eyes, the screens and the objects.',
-    closePanel: 'Hide panel',
-    openPanel: 'Show panel',
-  },
-};
