@@ -233,7 +233,7 @@ const es: Content = {
           certs: [
             { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
             { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
-            { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf', note: '3 h' },
+            { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf' },
           ],
         },
         {
@@ -254,8 +254,8 @@ const es: Content = {
           title: 'DevOps y Cloud',
           stack: 'Azure · Git',
           certs: [
-            { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/azure-app-services-datacamp.pdf', note: '3 h' },
-            { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' },
+            { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/azure-app-services-datacamp.pdf' },
+            { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-git-datacamp.pdf' },
           ],
         },
         {
@@ -295,7 +295,7 @@ const es: Content = {
           title: 'CV interactivo 3D',
           year: '2026',
           summary:
-            'Este mismo sitio: un currículum bilingüe con una portada 3D interactiva y una versión editorial lista para imprimir.',
+            'Mi currículum web, en yhordyarevalo.com: bilingüe, con una portada 3D interactiva y una versión editorial lista para imprimir.',
           stack: [
             { area: 'Front-end', items: ['Angular 22', 'TypeScript', 'Signals', 'HTML5', 'CSS3'] },
             { area: 'Gráficos 3D', items: ['Three.js', 'WebGL', 'Shaders GLSL', 'Canvas 2D'] },
@@ -476,7 +476,7 @@ const en: Content = {
           certs: [
             { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
             { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
-            { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf', note: '3 h' },
+            { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf' },
           ],
         },
         {
@@ -497,8 +497,8 @@ const en: Content = {
           title: 'DevOps and Cloud',
           stack: 'Azure · Git',
           certs: [
-            { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/azure-app-services-datacamp.pdf', note: '3 h' },
-            { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' },
+            { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/azure-app-services-datacamp.pdf' },
+            { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-git-datacamp.pdf' },
           ],
         },
         {
@@ -538,7 +538,7 @@ const en: Content = {
           title: 'Interactive 3D CV',
           year: '2026',
           summary:
-            'This very site: a bilingual résumé with an interactive 3D cover and an editorial version ready to print.',
+            'My web résumé, at yhordyarevalo.com: bilingual, with an interactive 3D cover and an editorial version ready to print.',
           stack: [
             { area: 'Front-end', items: ['Angular 22', 'TypeScript', 'Signals', 'HTML5', 'CSS3'] },
             { area: '3D graphics', items: ['Three.js', 'WebGL', 'GLSL shaders', 'Canvas 2D'] },
