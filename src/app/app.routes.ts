@@ -5,7 +5,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./blueprint/blueprint.page').then((m) => m.BlueprintPage),
-    title: 'Yhordy Arevalo · Desarrollador Full Stack',
+    title: 'Yhordy Arevalo · DevOps y Cloud en Azure · Desarrollo Full Stack',
   },
   {
     path: 'cv',
