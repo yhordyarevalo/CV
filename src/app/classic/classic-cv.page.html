@@ -1,5 +1,8 @@
 <article class="cv">
   <header class="hero">
+    <figure class="hero-photo">
+      <img [src]="photo" [alt]="ui().photoAlt" width="720" height="960" />
+    </figure>
     <p class="role"><span class="dot" aria-hidden="true"></span>{{ intro().kicker }}</p>
     <h1>{{ intro().title }}</h1>
     @for (p of intro().paragraphs ?? []; track $index) {

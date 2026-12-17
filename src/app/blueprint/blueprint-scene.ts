@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { BOARD_H, BOARD_W, BP_TEXT, BpText, SLAB, ZONES, ZoneDef, ZoneId } from './bp-text';
-import { PORTRAIT_URI } from './portrait';
+import { PHOTO_URL } from '../data/content';
 import { COL, drawBoard, drawHologram, drawShadow, drawZoneRaised, drawZoneRest, makeCanvas } from './textures';
 
 export interface BpCallbacks {
@@ -211,7 +211,7 @@ export class BlueprintScene {
       const img = new Image();
       img.onload = (): void => resolve(img);
       img.onerror = (): void => resolve(null);
-      img.src = PORTRAIT_URI;
+      img.src = PHOTO_URL;
     });
     // Las texturas usan las tipografías de la web: esperar a que estén cargadas.
     await Promise.all([
@@ -444,6 +444,11 @@ export class BlueprintScene {
     this.renderer.domElement.style.height = `${h}px`;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    // Cambiar el tamaño borra el canvas: se vuelve a pintar ya para que no destelle
+    // (en móvil pasa cada vez que la barra del navegador aparece o se oculta).
+    if (this.ready) {
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 
   /** Distancia de cámara para que quepa el plano; en pantallas verticales se gira 90° y se aprovecha el alto. */
@@ -551,5 +556,15 @@ export class BlueprintScene {
       this.lookAt.z + Math.cos(az) * Math.cos(elev) * radius,
     );
     this.camera.lookAt(this.lookAt);
+
+    // Planos de recorte ajustados a la distancia: con el "near" fijo en 10, en móvil
+    // (cámara más lejos) faltaba precisión de profundidad y las texturas parpadeaban.
+    const near = Math.max(10, radius * 0.25);
+    const far = radius * 2 + 2000;
+    if (Math.abs(near - this.camera.near) > 1 || Math.abs(far - this.camera.far) > 1) {
+      this.camera.near = near;
+      this.camera.far = far;
+      this.camera.updateProjectionMatrix();
+    }
   }
 }

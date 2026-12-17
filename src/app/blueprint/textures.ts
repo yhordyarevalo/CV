@@ -30,26 +30,6 @@ const CODE = {
 const MONO = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
 const SERIF = '"Instrument Serif", Georgia, serif';
 
-/** El retrato original es azul: se repinta en color papel para el bloque de tinta. */
-let tintedPortrait: HTMLCanvasElement | null = null;
-function tint(img: HTMLImageElement): HTMLCanvasElement {
-  if (tintedPortrait) {
-    return tintedPortrait;
-  }
-  const c = document.createElement('canvas');
-  c.width = img.width;
-  c.height = img.height;
-  const x = c.getContext('2d');
-  if (x) {
-    x.drawImage(img, 0, 0);
-    x.globalCompositeOperation = 'source-in';
-    x.fillStyle = CODE.text;
-    x.fillRect(0, 0, c.width, c.height);
-  }
-  tintedPortrait = c;
-  return c;
-}
-
 type Ctx = CanvasRenderingContext2D;
 
 export function makeCanvas(w: number, h: number): { canvas: HTMLCanvasElement; ctx: Ctx | null } {
@@ -323,13 +303,11 @@ export function drawZoneRaised(
   ctx.textAlign = 'left';
 
   if (z.id === 'sobre-mi' && portrait) {
-    const scale = (w / portrait.width) * 1.45;
+    // Foto en duotono tinta/papel (la misma del CV), recortada para cubrir el bloque.
+    const scale = Math.max(w / portrait.width, h / portrait.height);
     const pw = portrait.width * scale;
     const ph = portrait.height * scale;
-    const pic = tint(portrait);
-    ctx.globalAlpha = 0.9;
-    ctx.drawImage(pic, (w - pw) / 2, -ph * 0.07, pw, ph);
-    ctx.globalAlpha = 1;
+    ctx.drawImage(portrait, (w - pw) / 2, -(ph - h) * 0.2, pw, ph);
     const fade = ctx.createLinearGradient(0, h * 0.6, 0, h);
     fade.addColorStop(0, 'rgba(27,26,23,0)');
     fade.addColorStop(1, 'rgba(27,26,23,0.95)');
@@ -341,6 +319,9 @@ export function drawZoneRaised(
     ctx.fillStyle = CODE.kw;
     ctx.font = `${9 * k}px ${MONO}`;
     ctx.fillText(t.role, 14 * k, h - 22 * k);
+    ctx.strokeStyle = COL.amber;
+    ctx.lineWidth = 2 * k;
+    ctx.strokeRect(1.5 * k, 1.5 * k, w - 3 * k, h - 3 * k);
   } else {
     ctx.fillStyle = CODE.text;
     ctx.font = `500 ${12 * k}px ${MONO}`;

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { Project, ProjectType } from '../data/content';
+import { PHOTO_URL, Project, ProjectType } from '../data/content';
 import { I18nService } from '../i18n/i18n.service';
 
 @Component({
@@ -11,6 +11,8 @@ import { I18nService } from '../i18n/i18n.service';
 export class ClassicCvPage {
   private readonly i18n = inject(I18nService);
 
+  readonly photo = PHOTO_URL;
+  readonly ui = this.i18n.ui;
   readonly year = new Date().getFullYear();
   readonly intro = computed(() => this.i18n.rooms()[0]);
   readonly sections = computed(() => this.i18n.rooms().slice(1));

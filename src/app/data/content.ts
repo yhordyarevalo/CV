@@ -1,5 +1,8 @@
 export type Lang = 'es' | 'en';
 
+/** Foto de perfil con el filtro duotono tinta/papel del CV (la usan el CV y el plano 3D). */
+export const PHOTO_URL = '/foto/yhordy.webp';
+
 export interface Item {
   title: string;
   meta?: string;
@@ -96,6 +99,8 @@ export interface Ui {
   roomsNav: string;
   langLabel: string;
   brand: string;
+  /** Texto alternativo de la foto de perfil. */
+  photoAlt: string;
 }
 
 export interface Content {
@@ -116,6 +121,7 @@ const es: Content = {
     roomsNav: 'Secciones del currículum',
     langLabel: 'Idioma',
     brand: 'Yhordy Alejandro Arevalo',
+    photoAlt: 'Foto de Yhordy Alejandro Arevalo',
   },
   rooms: [
     {
@@ -123,7 +129,7 @@ const es: Content = {
       nav: 'Entrada',
       kicker: 'Desarrollador Full Stack · DevOps en Azure · Diseño multimedia',
       title: 'Yhordy Alejandro Arevalo',
-      paragraphs: ['Del diseño al código: construyo software con la mirada de alguien que viene del diseño.'],
+      paragraphs: ['DevOps y Cloud en Azure\u00a0· Desarrollo Full Stack'],
     },
     {
       id: 'sobre-mi',
@@ -179,7 +185,7 @@ const es: Content = {
           title: 'Diseñador de contenido E-learning y web',
           meta: 'Eficacia S.A. · Colombia · 2020 - 2023',
           bullets: [
-            'Crecion de Páginas web HTML',
+            'Creación de páginas web en HTML.',
             'Creación de cursos e-learning interactivos y visualmente atractivos con Articulate Storyline.',
             'Integración de componentes multimedia: vídeos, infografías y animaciones.',
             'Colaboración con expertos en contenido para transformar temas complejos en materiales didácticos atractivos.',
@@ -356,6 +362,7 @@ const en: Content = {
     roomsNav: 'Résumé sections',
     langLabel: 'Language',
     brand: 'Yhordy Arevalo',
+    photoAlt: 'Photo of Yhordy Arevalo',
   },
   rooms: [
     {
@@ -363,7 +370,7 @@ const en: Content = {
       nav: 'Entrance',
       kicker: 'Full Stack Developer · DevOps on Azure · Multimedia design',
       title: 'Yhordy Arevalo',
-      paragraphs: ['From design to code: I build software with the eye of someone who comes from design.'],
+      paragraphs: ['DevOps and Cloud on Azure\u00a0· Full Stack Development'],
     },
     {
       id: 'sobre-mi',
