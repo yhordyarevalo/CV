@@ -31,10 +31,11 @@ Mi currículum como aplicación web: un **plano 3D en WebGL** cuyas zonas se lev
 
 ## Qué hace
 
-- **Plano 3D**: un tablero de arquitecto con cinco zonas (Sobre mí, Experiencia, Estudios, Proyectos, Contacto). Al pasar el ratón cada bloque se eleva; al hacer clic se abre su ficha.
-- **CV editorial** en `/cv`: el mismo contenido en formato de lectura, con secciones numeradas, certificados en acordeón y el portfolio agrupado por tipo (full stack, front-end, back-end…).
+- **Plano 3D**: un tablero de arquitecto con cinco zonas (Sobre mí, Experiencia, Estudios, Proyectos, Contacto). Al pasar el ratón cada bloque se eleva; al hacer clic se abre su ficha. El bloque de Sobre mí muestra mi foto.
+- **CV editorial** en `/cv`: el mismo contenido en formato de lectura, con foto, secciones numeradas, certificados en acordeón y el portfolio agrupado por tipo (full stack, front-end, back-end…).
+- **Foto con filtro duotono** tinta/papel con la paleta del CV; la misma imagen en el CV, el PDF y el plano 3D.
 - **Español / inglés** con un servicio de i18n basado en signals; el idioma se recuerda en `localStorage`.
-- **Descargar PDF**: el botón abre todos los acordeones y lanza la impresión con estilos de impresión propios.
+- **Descargar PDF**: el botón abre todos los acordeones y lanza la impresión con una hoja de estilos A4 propia (márgenes, maquetación compacta y enlaces escritos para que funcionen en papel).
 - **Certificados verificables**: cada certificación enlaza a su PDF.
 
 ## Arquitectura
@@ -48,6 +49,11 @@ src/app/
 │   ├── textures.ts         #   texturas pintadas con Canvas 2D
 │   └── bp-text.ts          #   geometría de las zonas y textos del plano
 └── classic/                # Vista CV editorial (/cv)
+
+public/
+├── certificados/           # PDFs de los certificados
+├── foto/                   # Foto de perfil con el filtro duotono
+└── favicon.svg             # Monograma "YA" (también .ico y apple-touch-icon)
 ```
 
 El contenido vive en un único archivo tipado (`content.ts`): las dos vistas leen de él, así que cambiar un dato lo actualiza en el 3D, en el CV y en el PDF a la vez.
@@ -68,7 +74,7 @@ npm run build          # build de producción en dist/
 Los tests (`*.spec.ts`) comprueban:
 
 - que el contenido en español e inglés tiene las mismas secciones y que cada zona del plano 3D tiene la suya;
-- que proyectos, certificados y contactos tienen enlaces válidos;
+- que proyectos, certificados y contactos tienen enlaces con el formato correcto (cada certificado, un PDF dentro de `/certificados/`);
 - el cambio de idioma (textos, `<html lang>` y `localStorage`);
 - el renderizado del CV editorial y la agrupación del portfolio por tipo.
 
@@ -76,7 +82,7 @@ GitHub Actions los ejecuta en cada push y pull request, junto con el build de pr
 
 ## Autor
 
-**Yhordy Alejandro Arevalo** · Desarrollador Full Stack · DevOps en Azure
+**Yhordy Alejandro Arevalo** · DevOps y Cloud en Azure · Desarrollo Full Stack
 [yhordyarevalo.com](https://yhordyarevalo.com) · [LinkedIn](https://www.linkedin.com/in/yhordy-arevalo)
 
 ## Licencia
