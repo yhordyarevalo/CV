@@ -231,8 +231,8 @@ const es: Content = {
           title: 'Programación y Back-end',
           stack: 'Python',
           certs: [
-            { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
-            { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · MinTIC', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco-mintic.pdf' },
+            { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
+            { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
             { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf', note: '3 h' },
           ],
         },
@@ -251,9 +251,12 @@ const es: Content = {
         },
         {
           id: 'tools',
-          title: 'Herramientas y DevOps',
-          stack: 'Git · control de versiones',
-          certs: [{ title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' }],
+          title: 'DevOps y Cloud',
+          stack: 'Azure · Git',
+          certs: [
+            { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/azure-app-services-datacamp.pdf', note: '3 h' },
+            { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' },
+          ],
         },
         {
           id: 'ai',
@@ -471,8 +474,8 @@ const en: Content = {
           title: 'Programming and Back-end',
           stack: 'Python',
           certs: [
-            { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
-            { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · MinTIC', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco-mintic.pdf' },
+            { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
+            { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
             { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf', note: '3 h' },
           ],
         },
@@ -491,9 +494,12 @@ const en: Content = {
         },
         {
           id: 'tools',
-          title: 'Tools and DevOps',
-          stack: 'Git · version control',
-          certs: [{ title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' }],
+          title: 'DevOps and Cloud',
+          stack: 'Azure · Git',
+          certs: [
+            { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/azure-app-services-datacamp.pdf', note: '3 h' },
+            { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-git-datacamp.pdf', note: '2 h' },
+          ],
         },
         {
           id: 'ai',
