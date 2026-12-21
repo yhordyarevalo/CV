@@ -231,6 +231,7 @@ const es: Content = {
           title: 'Programación y Back-end',
           stack: 'Python',
           certs: [
+            { title: 'Intermediate Python for Developers', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/intermediate-python-for-developers-datacamp.pdf' },
             { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
             { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
             { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf' },
@@ -474,6 +475,7 @@ const en: Content = {
           title: 'Programming and Back-end',
           stack: 'Python',
           certs: [
+            { title: 'Intermediate Python for Developers', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/intermediate-python-for-developers-datacamp.pdf' },
             { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
             { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
             { title: 'Introduction to Python for Developers', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-python-for-developers-datacamp.pdf' },

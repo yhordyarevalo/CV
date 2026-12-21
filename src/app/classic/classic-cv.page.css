@@ -503,6 +503,11 @@ a.item-title:hover {
   .hero-photo {
     padding: 0;
     box-shadow: none;
+    /* En A4 la página mide menos de 760px y la regla de móvil subía la foto arriba. */
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: auto;
+    margin-bottom: 0;
   }
 
   .hero-photo::after {
