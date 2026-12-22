@@ -60,7 +60,7 @@ const codes: Record<ZoneId, string[]> = {
   ],
   experiencia: [
     'const experiencia = [',
-    "  { rol: 'DevOps · Azure', año: 2026 },",
+    "  { rol: 'DevOps · Azure', año: 2025 },",
     "  { rol: 'E-learning', año: 2024 },",
     '];',
   ],
