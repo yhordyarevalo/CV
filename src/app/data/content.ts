@@ -152,12 +152,12 @@ const es: Content = {
     {
       id: 'experiencia',
       nav: 'Experiencia',
-      kicker: '2018 - Actualidad',
+      kicker: 'Trayectoria profesional',
       title: 'Experiencia',
       items: [
         {
           title: 'Infrastructure Assistant · AI Projects',
-          meta: 'GMSTEK · DevOps e Infraestructura Cloud en Azure · Actualidad',
+          meta: 'GMSTEK · DevOps e Infraestructura Cloud en Azure · 2025 - Actualidad',
           tag: 'Actual',
           bullets: [
             'Configuro y valido pipelines de CI/CD en Azure DevOps.',
@@ -231,6 +231,7 @@ const es: Content = {
           title: 'Programación y Back-end',
           stack: 'Python',
           certs: [
+            { title: 'Web Development with Python', issuer: 'IBM SkillsBuild', date: 'Dic 2026', href: '/certificados/web-development-with-python-ibm.pdf' },
             { title: 'Intermediate Python for Developers', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/intermediate-python-for-developers-datacamp.pdf' },
             { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
             { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
@@ -397,12 +398,12 @@ const en: Content = {
     {
       id: 'experiencia',
       nav: 'Experience',
-      kicker: '2018 - Present',
+      kicker: 'Career path',
       title: 'Experience',
       items: [
         {
           title: 'Infrastructure Assistant · AI Projects',
-          meta: 'GMSTEK · DevOps and Cloud Infrastructure on Azure · Present',
+          meta: 'GMSTEK · DevOps and Cloud Infrastructure on Azure · 2025 - Present',
           tag: 'Current',
           bullets: [
             'I configure and validate CI/CD pipelines in Azure DevOps.',
@@ -475,6 +476,7 @@ const en: Content = {
           title: 'Programming and Back-end',
           stack: 'Python',
           certs: [
+            { title: 'Web Development with Python', issuer: 'IBM SkillsBuild', date: 'Dec 2026', href: '/certificados/web-development-with-python-ibm.pdf' },
             { title: 'Intermediate Python for Developers', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/intermediate-python-for-developers-datacamp.pdf' },
             { title: 'Python Essentials 2', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-2-cisco.pdf' },
             { title: 'Python Essentials 1', issuer: 'Cisco Networking Academy · Python Institute', date: 'Nov 2026', href: '/certificados/python-essentials-1-cisco.pdf' },
