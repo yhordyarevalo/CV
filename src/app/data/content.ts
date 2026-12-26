@@ -256,6 +256,7 @@ const es: Content = {
           title: 'DevOps y Cloud',
           stack: 'Azure · Git',
           certs: [
+            { title: 'Microsoft Applied Skills: Get started with Azure management tasks', issuer: 'Microsoft', date: 'Dic 2026', href: '/certificados/azure-management-tasks-microsoft.pdf' },
             { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/azure-app-services-datacamp.pdf' },
             { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-git-datacamp.pdf' },
           ],
@@ -501,6 +502,7 @@ const en: Content = {
           title: 'DevOps and Cloud',
           stack: 'Azure · Git',
           certs: [
+            { title: 'Microsoft Applied Skills: Get started with Azure management tasks', issuer: 'Microsoft', date: 'Dec 2026', href: '/certificados/azure-management-tasks-microsoft.pdf' },
             { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/azure-app-services-datacamp.pdf' },
             { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-git-datacamp.pdf' },
           ],
