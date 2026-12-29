@@ -257,7 +257,9 @@ const es: Content = {
           stack: 'Azure · Git',
           certs: [
             { title: 'Microsoft Applied Skills: Get started with Azure management tasks', issuer: 'Microsoft', date: 'Dic 2026', href: '/certificados/azure-management-tasks-microsoft.pdf' },
+            { title: 'Azure Compute Solutions', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/azure-compute-solutions-datacamp.pdf' },
             { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/azure-app-services-datacamp.pdf' },
+            { title: 'Introduction to Azure', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-azure-datacamp.pdf' },
             { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/introduction-to-git-datacamp.pdf' },
           ],
         },
@@ -266,6 +268,7 @@ const es: Content = {
           title: 'Inteligencia artificial',
           stack: 'Fundamentos de IA',
           certs: [
+            { title: 'Understanding Artificial Intelligence', issuer: 'DataCamp', date: 'Dic 2026', href: '/certificados/understanding-artificial-intelligence-datacamp.pdf' },
             {
               title: 'AI Fundamentals: Foundations for Understanding AI',
               issuer: 'IBM SkillsBuild',
@@ -503,7 +506,9 @@ const en: Content = {
           stack: 'Azure · Git',
           certs: [
             { title: 'Microsoft Applied Skills: Get started with Azure management tasks', issuer: 'Microsoft', date: 'Dec 2026', href: '/certificados/azure-management-tasks-microsoft.pdf' },
+            { title: 'Azure Compute Solutions', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/azure-compute-solutions-datacamp.pdf' },
             { title: 'Azure App Services', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/azure-app-services-datacamp.pdf' },
+            { title: 'Introduction to Azure', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-azure-datacamp.pdf' },
             { title: 'Introduction to Git', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/introduction-to-git-datacamp.pdf' },
           ],
         },
@@ -512,6 +517,7 @@ const en: Content = {
           title: 'Artificial intelligence',
           stack: 'AI fundamentals',
           certs: [
+            { title: 'Understanding Artificial Intelligence', issuer: 'DataCamp', date: 'Dec 2026', href: '/certificados/understanding-artificial-intelligence-datacamp.pdf' },
             {
               title: 'AI Fundamentals: Foundations for Understanding AI',
               issuer: 'IBM SkillsBuild',
